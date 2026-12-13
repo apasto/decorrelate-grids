@@ -1,6 +1,6 @@
 [project]
 name = "decorrelategrids"
-version = "0.1.0"
+version = "0.2.0"
 description = "Given two 2D arrays, perform a windowed regression between the two, aimed at isolating the correlated and the non-correlated components"
 readme = "README.md"
 authors = [
