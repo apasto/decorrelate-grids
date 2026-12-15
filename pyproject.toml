@@ -16,6 +16,7 @@ classifiers = [
 dependencies = [
     "netcdf4",
     "numpy",
+    "pooch",
     "scipy",
     "setuptools",
     "xarray",
@@ -23,11 +24,17 @@ dependencies = [
 license = "Apache-2.0"
 requires-python = ">=3.10"
 
+[project.optional-dependencies]
+test = ["pytest"]
+dev = ["flake8", "isort", "pytest"]
+sample-builder = ["rasterio"]
+
 [project.urls]
 Homepage = "https://github.com/apasto/decorrelate-grids"
 
 [project.scripts]
 decorrelategrids = "decorrelategrids.__init__:main"
+decorrelategrids-synthgen = "decorrelategrids.synthgen:main"
 
 [build-system]
 requires = ["setuptools >= 77.0.3"]

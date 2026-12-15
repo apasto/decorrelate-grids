@@ -104,6 +104,29 @@ A Conda [`environment.yml`](./environment.yml) is also provided.
 decorrelategrids -h
 ```
 
+## Test Data & Synthetic Generation
+
+Co-registered synthetic grids (`A`, `B`, and known `ground_truth`) can be generated for testing and experimentation via `decorrelategrids.synthgen.synthgen()` or the dedicated CLI:
+
+```bash
+python -m decorrelategrids.synthgen --smooth-coeffs --deformation --save-truth --output-dir ./sample_out
+# or using the installed entrypoint:
+decorrelategrids-synthgen --smooth-coeffs --deformation --save-truth --output-dir ./sample_out
+```
+
+Two topography sources are supported:
+
+- `source="synthetic"` (default): fast, offline procedural terrain (`gaussian_hills` or `fractal`).
+- `source="copernicus"`: curated Copernicus DEM (`GLO-90` / `GLO-30`) preset NetCDF crops in native WGS84 lon/lat coordinates with descending `y`, fetched and cached via `pooch` (or loaded from a local crop built with `scripts/build_sample.py`).
+
+## Data Sources & Attribution
+
+When using real topography samples derived from the Copernicus DEM (`source="copernicus"`):
+
+> Produced using Copernicus WorldDEM-30 and WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+>
+> The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30 or WorldDEM-90.
+
 ## Roadmap
 
 This is currently at a working, but early stage.
