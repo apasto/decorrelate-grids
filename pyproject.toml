@@ -24,6 +24,11 @@ dependencies = [
 license = "Apache-2.0"
 requires-python = ">=3.10"
 
+[project.optional-dependencies]
+test = ["pytest"]
+dev = ["flake8", "isort", "pytest"]
+sample-builder = ["rasterio"]
+
 [project.urls]
 Homepage = "https://github.com/apasto/decorrelate-grids"
 
